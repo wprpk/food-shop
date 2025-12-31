@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fresh Food Mart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Fresh Food Mart</h1>
+    <p>Online Food Store</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#products">Products</a>
+    <a href="#cart">Cart</a>
+    <a href="#checkout">Checkout</a>
+</nav>
+
+<!-- ================= BANNER ================= -->
+<section class="banner">
+    <h2>Quality Food at Your Doorstep</h2>
+    <p>Fresh • Healthy • Affordable</p>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section id="products" class="products">
+    <h2>Our Products</h2>
+
+    <!-- CATEGORY 1 -->
+    <h3 class="category">Dry Foods</h3>
+    <div class="product">
+        <h4>Rice (1kg)</h4>
+        <img src="image/rice.jpeg" alt="Rice" class="product-img">
+        <p>Rs. 250</p>
+        <button onclick="addToCart('Rice (1kg)', 250)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h4>Eggs (12pcs)</h4>
+        <img src="image/eggs.jpeg" alt="Eggs" class="product-img">
+        <p>Rs. 150</p>
+        <button onclick="addToCart('Eggs (12pcs)', 150)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h4>Dhal (1kg)</h4>
+        <img src="image/dhal.jpg" alt="Dhal" class="product-img">
+        <p>Rs. 550</p>
+        <button onclick="addToCart('Dhal (1kg)', 550)">Add to Cart</button>
+    </div>
+
+    <!-- CATEGORY 2 -->
+    <h3 class="category">Dairy Products</h3>
+    <div class="product">
+        <h4>Fresh Milk (1L)</h4>
+        <img src="image/fresh milk.jpeg" alt="Fresh Milk" class="product-img">
+        <p>Rs. 380</p>
+        <button onclick="addToCart('Fresh Milk (1L)', 380)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h4>Cheese</h4>
+        <img src="image/cheese.jpg" alt="Cheese" class="product-img">
+        <p>Rs. 450</p>
+        <button onclick="addToCart('Cheese', 450)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h4>Butter</h4>
+        <img src="image/butter.jpg" alt="Butter" class="product-img">
+        <p>Rs. 400</p>
+        <button onclick="addToCart('Butter', 400)">Add to Cart</button>
+    </div>
+
+    <!-- CATEGORY 3 -->
+    <h3 class="category">Vegetables</h3>
+    <div class="product">
+        <h4>Carrot (1kg)</h4>
+        <img src="image/carrot.jpeg" alt="Carrot" class="product-img">
+        <p>Rs. 850</p>
+        <button onclick="addToCart('Carrot', 850)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h4>Cabbage (1kg)</h4>
+        <img src="image/cabbage.jpeg" alt="Cabbage" class="product-img">
+        <p>Rs. 750</p>
+        <button onclick="addToCart('Cabbage (1kg)', 750)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h4>Leeks (1kg)</h4>
+        <img src="image/leeks.jpeg" alt="Carrot" class="product-img">
+        <p>Rs. 650</p>
+        <button onclick="addToCart('Leeks (1kg)', 650)">Add to Cart</button>
+    </div>
+</section>
+
+<!-- ================= CART ================= -->
+<section id="cart" class="cart">
+    <h2>Shopping Cart</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="cartItems"></tbody>
+    </table>
+
+    <h3>Total: Rs. <span id="totalPrice">0</span></h3>
+</section>
+
+<!-- ================= CHECKOUT ================= -->
+<section id="checkout" class="checkout">
+    <h2>Customer Details</h2>
+
+    <label>Name:</label>
+    <input type="text" id="custName" required>
+
+    <label>Phone:</label>
+    <input type="text" id="custPhone" required>
+
+    <label>Address:</label>
+    <textarea id="custAddress"></textarea>
+
+    <button onclick="showSummary()">Proceed to Order Summary</button>
+</section>
+
+<!-- ================= ORDER SUMMARY ================= -->
+<section id="summary" class="summary">
+    <h2>Order Summary</h2>
+
+    <p><strong>Name:</strong> <span id="sName"></span></p>
+    <p><strong>Phone:</strong> <span id="sPhone"></span></p>
+    <p><strong>Address:</strong> <span id="sAddress"></span></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody id="summaryItems"></tbody>
+    </table>
+
+    <h3>Payment Method</h3>
+
+<label>
+    <input type="radio" name="payment" value="card" checked onclick="togglePayment()">
+    Debit / Credit Card
+</label>
+
+<label>
+    <input type="radio" name="payment" value="cod" onclick="togglePayment()">
+    Cash on Delivery
+</label>
+
+<div id="cardDetails">
+    <label>Card Number</label>
+    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+
+    <label>Expiry Date</label>
+    <input type="month" id="expiryDate">
+
+    <label>CVV</label>
+    <input type="password" id="cvv" placeholder="123">
+</div>
+
+
+
+    <h3>Total Payable: Rs. <span id="summaryTotal"></span></h3>
+
+    <button class="pay" onclick="payNow()">Confirm & Pay</button>
+</section>
+
+<footer>
+    <p>© 2025 Fresh Food Mart</p>
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+    let cart = {};
+    let total = 0;
+
+    function addToCart(name, price) {
+        if (cart[name]) {
+            cart[name].qty++;
+            cart[name].subtotal += price;
+        } else {
+            cart[name] = { price, qty: 1, subtotal: price };
+        }
+        updateCart();
+    }
+
+    function removeOne(name) {
+        cart[name].qty--;
+        cart[name].subtotal -= cart[name].price;
+        if (cart[name].qty === 0) delete cart[name];
+        updateCart();
+    }
+
+    function updateCart() {
+        const table = document.getElementById("cartItems");
+        table.innerHTML = "";
+        total = 0;
+
+        for (let item in cart) {
+            total += cart[item].subtotal;
+            table.innerHTML += `
+                <tr>
+                    <td>${item}</td>
+                    <td>${cart[item].price}</td>
+                    <td>${cart[item].qty}</td>
+                    <td>${cart[item].subtotal}</td>
+                    <td><button onclick="removeOne('${item}')">Cancel</button></td>
+                </tr>`;
+        }
+        document.getElementById("totalPrice").innerText = total;
+    }
+
+    function showSummary() {
+        if (total === 0) {
+            alert("Cart is empty");
+            return;
+        }
+
+        document.getElementById("sName").innerText = custName.value;
+        document.getElementById("sPhone").innerText = custPhone.value;
+        document.getElementById("sAddress").innerText = custAddress.value;
+
+        const sTable = document.getElementById("summaryItems");
+        sTable.innerHTML = "";
+
+        for (let item in cart) {
+            sTable.innerHTML += `
+                <tr>
+                    <td>${item}</td>
+                    <td>${cart[item].qty}</td>
+                    <td>${cart[item].subtotal}</td>
+                </tr>`;
+        }
+
+        document.getElementById("summaryTotal").innerText = total;
+        document.getElementById("summary").scrollIntoView();
+    }
+
+    function togglePayment() {
+    const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+    const cardSection = document.getElementById("cardDetails");
+
+    if (paymentMethod === "cod") {
+        cardSection.style.display = "none";
+    } else {
+        cardSection.style.display = "block";
+    }
+}
+
+    function payNow() {
+    const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+
+    if (paymentMethod === "card") {
+        if (
+            cardNumber.value === "" ||
+            expiryDate.value === "" ||
+            cvv.value === ""
+        ) {
+            alert("Please enter all card details");
+            return;
+        }
+    }
+
+    alert(
+        "Order Confirmed!\n" +
+        "Payment Method: " + (paymentMethod === "card" ? "Card Payment" : "Cash on Delivery") +
+        "\nTotal Paid: Rs. " + total
+    );
+
+    cart = {};
+    total = 0;
+    updateCart();
+}
+</script>
+
+</body>
+</html>

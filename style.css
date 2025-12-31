@@ -1,0 +1,150 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f5f5f5;
+}
+
+header {
+    background-color: #2e8b57;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background-color: #333;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+.banner {
+    background-color: #90ee90;
+    padding: 40px;
+    text-align: center;
+}
+
+.products {
+    padding: 30px;
+    text-align: center;
+}
+
+.product {
+    background: white;
+    padding: 20px;
+    margin: 15px;
+    display: inline-block;
+    width: 200px;
+    border-radius: 5px;
+}
+
+.product button {
+    background-color: #2e8b57;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.contact {
+    background-color: #eee;
+    padding: 30px;
+    text-align: center;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+.cart {
+    background-color: #fff;
+    padding: 30px;
+    text-align: center;
+    margin: 20px;
+    border-radius: 5px;
+}
+
+.cart table {
+    width: 80%;
+    margin: auto;
+    border-collapse: collapse;
+}
+
+.cart th, .cart td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+.cart button {
+    padding: 6px 10px;
+    background-color: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.pay {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+.category {
+    margin-top: 30px;
+    color: #2e8b57;
+}
+
+.checkout, .summary {
+    background: #fff;
+    padding: 30px;
+    margin: 20px;
+}
+
+.checkout input, .checkout textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+.summary table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.summary th, .summary td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+}
+#cardDetails {
+    margin-top: 15px;
+}
+
+#cardDetails input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+#cardDetails {
+    display: block;
+}
+.product-img {
+    width: 150px;  /* Adjust size as needed */
+    height: 150px;
+    object-fit: cover; /* Makes image fit nicely */
+    display: block;
+    margin: 10px auto;
+    border-radius: 5px;
+}
